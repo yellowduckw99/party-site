@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race Day Check-In</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    background: #111;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .page {
+    display: none;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.7);
+    box-shadow: 0 0 20px #000;
+  }
+  .active { display: block; }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+  input {
+    width: 80%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  /* Team Colors */
+  .team-red { background: linear-gradient(90deg, #E10600, #FF4C3B); }
+  .team-blue { background: linear-gradient(90deg, #007BFF, #00C3FF); }
+
+  /* Reveal Animation */
+  .reveal {
+    animation: glow 0.8s ease-in-out;
+  }
+  @keyframes glow {
+    0% { text-shadow: 0 0 5px #fff; }
+    50% { text-shadow: 0 0 25px #fff; }
+    100% { text-shadow: 0 0 5px #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1: Name Entry -->
+<div class="page active" id="page1">
+  <h1>🏁 RACE DAY CHECK-IN</h1>
+  <p>Enter your driver name:</p>
+  <input type="text" id="driverName" placeholder="e.g. Lightning Hassan ⚡">
+  <br>
+  <button class="team-red" onclick="startRace()">🚀 START YOUR ENGINE</button>
+</div>
+
+<!-- Page 2: Team Reveal -->
+<div class="page" id="page2">
+  <h1 id="teamText" class="reveal"></h1>
+  <p id="teamTagline" class="reveal"></p>
+</div>
+
+<script>
+function startRace() {
+  const name = document.getElementById('driverName').value.trim();
+  if (!name) {
+    alert('Please enter your driver name!');
+    return;
+  }
+
+  // Random team assignment
+  const isRed = Math.random() < 0.5;
+  const teamName = isRed ? 'TEAM RED RACERS' : 'TEAM BLUE SPEEDSTERS';
+  const teamTagline = isRed
+    ? 'Fast. Fearless. Unstoppable.'
+    : 'Smooth. Smart. Lightning quick.';
+
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const teamText = document.getElementById('teamText');
+  const teamTaglineEl = document.getElementById('teamTagline');
+
+  // Change background color
+  document.body.style.background = isRed ? '#4C0000' : '#003366';
+  teamText.textContent = `YOU’RE ON… ${teamName}`;
+  teamTaglineEl.textContent = teamTagline;
+
+  // Switch pages
+  page1.classList.remove('active');
+  page2.classList.add('active');
+}
+</script>
+
+</body>
+</html>
